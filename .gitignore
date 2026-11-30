@@ -4,3 +4,4 @@ __pycache__/
 .vscode/
 week-03/results.json
 week-03/class_sex.json
+data/
