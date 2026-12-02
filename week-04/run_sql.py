@@ -16,6 +16,8 @@ for query in text.split(";"):
     if "".join(code_lines).strip() == "":
         continue
     print(query.strip().splitlines()[0])
-    print(pd.read_sql(query, conn).head(10))
+    result = pd.read_sql(query, conn)
+    print(result.head(15))
+    print(f"строк: {len(result)}")
     print()
 conn.close()

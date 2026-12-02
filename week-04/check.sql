@@ -11,3 +11,11 @@ FROM retail;
 SELECT SUM(CustomerID IS NULL) AS no_customer,
        SUM(InvoiceNo LIKE 'C%') AS RETURNS
 FROM retail;
+
+-- Проверка 5: самые дорогие строки
+SELECT StockCode, Description, UnitPrice
+FROM retail
+WHERE Quantity > 0
+ORDER BY UnitPrice DESC
+LIMIT 10;
+
