@@ -1,3 +1,5 @@
+# C:\Users\alex\Projects\Education_Kate\week-03\titanic_practice.py
+
 import json
 from titanic_stats import load_data, survival_by, mean, median, survival_rate
 
@@ -83,7 +85,7 @@ def main():
             status = "Не выжил"
         print(
             f"  {r['Name']} ({r['Pclass']} класс): {r['Fare']:.2f} | {status}")
-        assert round(top5[0]["Fare"], 2) == 512.33
+    assert round(top5[0]["Fare"], 2) == 512.33
 
     # Задание 6. Медианный возраст по классам
     # более взрослые люди могли позволить себе более дорогие билеты

@@ -1,3 +1,5 @@
+# C:\Users\alex\Projects\Education_Kate\week-03\titanic_stats.py
+
 import csv
 import json
 import math
