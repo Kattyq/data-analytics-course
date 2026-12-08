@@ -32,29 +32,30 @@ def mean_std(values):
     return variance, mean, std
 
 
-prices = load_prices()
-var, m, s = mean_std(prices)
-print(f"цен: {len(prices)}")
-print(f"variance(дисперсия) = {var:.2f} mean = {m:.2f}, std(стандартное отклонение) = {s:.2f}")
-assert abs(m - statistics.mean(prices)) < 1e-6
-assert abs(s - statistics.stdev(prices)) < 1e-6
-print("Проверка пройдена")
+if __name__ == "__main__":
+    prices = load_prices()
+    var, m, s = mean_std(prices)
+    print(f"цен: {len(prices)}")
+    print(f"variance(дисперсия) = {var:.2f} mean = {m:.2f}, std(стандартное отклонение) = {s:.2f}")
+    assert abs(m - statistics.mean(prices)) < 1e-6
+    assert abs(s - statistics.stdev(prices)) < 1e-6
+    print("Проверка пройдена")
 
-# ---- C4. Среднее против медианы ----
+    # ---- C4. Среднее против медианы ----
 
-med = statistics.median(prices)
-print(f"median = {med:.2f}")
+    med = statistics.median(prices)
+    print(f"median = {med:.2f}")
 
-# самая большая цена: есть ли действительно огромные значения?
-print(f"max = {max(prices):.2f}")
+    # самая большая цена: есть ли действительно огромные значения?
+    print(f"max = {max(prices):.2f}")
 
-# сколько строк дороже 100 фунтов: это и есть «хвост» (tail)
-# внутри скрыт цикл: for p in prices, оставляем только p > 100
-expensive = [p for p in prices if p > 100]
-print(f"цен дороже 100: {len(expensive)} из {len(prices)}")
+    # сколько строк дороже 100 фунтов: это и есть «хвост» (tail)
+    # внутри скрыт цикл: for p in prices, оставляем только p > 100
+    expensive = [p for p in prices if p > 100]
+    print(f"цен дороже 100: {len(expensive)} из {len(prices)}")
 
-# Вывод: типичный товар стоит около 2.08 фунта (медиана), а среднее 3.91 завышено
-# из-за небольшого числа очень дорогих строк (2 строки дороже 10000 фунтов,
-# в основном служебные: доставка POSTAGE, ручные правки Manual).
-# Для отчёта о «типичной цене» берём медиану, а не среднее.
+    # Вывод: типичный товар стоит около 2.08 фунта (медиана), а среднее 3.91 завышено
+    # из-за небольшого числа очень дорогих строк (2 строки дороже 10000 фунтов,
+    # в основном служебные: доставка POSTAGE, ручные правки Manual).
+    # Для отчёта о «типичной цене» берём медиану, а не среднее.
 
