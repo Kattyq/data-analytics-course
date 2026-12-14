@@ -5,3 +5,5 @@ __pycache__/
 week-03/results.json
 week-03/class_sex.json
 data/
+.env
+capstone-olist/data/
