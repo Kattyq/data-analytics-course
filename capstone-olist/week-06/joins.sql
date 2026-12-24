@@ -16,7 +16,7 @@ LIMIT 5;
 -- самая большая выручка у штата SP. выручка этого штата 8753396.21, а общая выручка 13591643.70, т.е. доля штат SP в общей выручке 64%
 
 
--- 2. Orderd and real people by custimer state
+-- 2. Orderd and real people by customer state
 SELECT c.customer_state,
     COUNT(*) AS orders_cnt,
     COUNT(DISTINCT c.customer_unique_id) AS people,
